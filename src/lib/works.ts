@@ -23,12 +23,3 @@ export async function workPaths(kind: WorkKind, lang: Lang) {
     props: { entry, prev: items[i - 1] ?? null, next: items[i + 1] ?? null },
   }));
 }
-
-// Loaded once per build (an empty blog collection would otherwise warn on every page).
-let allPosts: Promise<CollectionEntry<'blog'>[]> | undefined;
-export async function postsAbout(slug: string, lang: Lang) {
-  allPosts ??= getCollection('blog');
-  return (await allPosts)
-    .filter((p) => p.data.lang === lang && p.data.about === slug && !p.data.draft)
-    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-}

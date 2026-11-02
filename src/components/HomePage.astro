@@ -38,7 +38,6 @@ const folders: Folder[] = [
     c1: '#f2c572',
     c2: '#b9a2f5',
   },
-  { key: 'blog', title: t(lang, 'nav.blog'), text: t(lang, 'home.folder.blog'), count: t(lang, 'home.count.blog'), c1: '#e9b98b', c2: '#b8866a' },
 ];
 ---
 
@@ -112,19 +111,6 @@ const folders: Folder[] = [
                       {g.data.thumb && <FitImage src={g.data.thumb} width={320} quality={70} />}
                     </span>
                   ))}
-                {f.key === 'blog' && (
-                  <>
-                    <span class="paper paper--1 paper--note">
-                      <span class="doc__line" />
-                      <span class="doc__line doc__line--short" />
-                      <span class="doc__line" />
-                    </span>
-                    <span class="paper paper--2 paper--note">
-                      <span class="doc__line doc__line--short" />
-                      <span class="doc__line" />
-                    </span>
-                  </>
-                )}
               </span>
 
               <span class="folder__front">
@@ -352,9 +338,9 @@ const folders: Folder[] = [
   }
   @media (min-width: 760px) {
     .grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-    /* stagger the right column like papers on a desk */
+    /* stagger the middle folder like papers on a desk */
     .slot:nth-child(even) {
       margin-top: 4rem;
     }
@@ -444,12 +430,6 @@ const folders: Folder[] = [
     background: #1c232c;
   }
   .paper--doc,
-  .paper--note {
-    display: grid;
-    align-content: start;
-    gap: 0.45rem;
-    padding: 0.7rem;
-  }
   .doc__band {
     height: 1.4rem;
     border-radius: 2px;
@@ -462,13 +442,6 @@ const folders: Folder[] = [
   }
   .doc__line--short {
     width: 60%;
-  }
-  .paper--note {
-    background: #f6ecd9;
-    padding-top: 1.2rem;
-  }
-  .paper--note .doc__line {
-    background: #d9c3a4;
   }
   .paper--pdf {
     display: grid;
@@ -629,6 +602,12 @@ const folders: Folder[] = [
     .folder {
       height: 11.5rem;
     }
+    /* three folders in two columns: the last one sits centred instead of leaving a hole */
+    .slot:last-child {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: calc(50% - 0.425rem);
+    }
     .folder__tab {
       padding: 0.25rem 0.75rem 0.15rem;
       font-size: 0.68rem;
@@ -657,10 +636,6 @@ const folders: Folder[] = [
       height: 2.1rem !important;
     }
     .paper--doc,
-    .paper--note {
-      gap: 0.3rem;
-      padding: 0.45rem;
-    }
     .doc__band {
       height: 0.9rem;
     }

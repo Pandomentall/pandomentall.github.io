@@ -18,7 +18,6 @@ export const routes = {
   cv: { tr: 'cv', en: 'cv' },
   projects: { tr: 'projeler', en: 'projects' },
   games: { tr: 'oyunlar', en: 'games' },
-  blog: { tr: 'blog', en: 'blog' },
   tuzlimon: { tr: 'tuzlimon', en: 'tuzlimon' },
 } satisfies Record<string, L>;
 export type RouteKey = keyof typeof routes;
@@ -37,7 +36,6 @@ export const ui = {
   'nav.cv': { tr: 'CV', en: 'CV' },
   'nav.projects': { tr: 'Projeler', en: 'Projects' },
   'nav.games': { tr: 'Oyunlar', en: 'Games' },
-  'nav.blog': { tr: 'Blog', en: 'Blog' },
   'nav.skip': { tr: 'İçeriğe geç', en: 'Skip to content' },
   'lang.switchLabel': { tr: 'Sayfanın İngilizce sürümü', en: 'Turkish version of this page' },
 
@@ -73,11 +71,9 @@ export const ui = {
   'home.folder.cv': { tr: 'Deneyimlerim ve Eğitimim', en: 'My Experience and Education' },
   'home.folder.projects': { tr: 'Geliştirdiğim Yazılımlar ve Yamalar', en: 'Software and Patches I Built' },
   'home.folder.games': { tr: 'Geliştirdiğim Dijital Oyunlar', en: 'Digital Games I Made' },
-  'home.folder.blog': { tr: 'Yazılarım ve Geliştirme Günlüklerim', en: 'My Writing and Devlogs' },
   'home.count.projects': { tr: 'proje', en: 'projects' },
   'home.count.games': { tr: 'oyun', en: 'games' },
   'home.count.cv': { tr: '2 sayfa · TR / EN', en: '2 pages · TR / EN' },
-  'home.count.blog': { tr: 'yakında', en: 'soon' },
   'home.open': { tr: 'Aç', en: 'Open' },
   'home.outroTitle': { tr: 'Bir fikrin mi var?', en: 'Got an idea?' },
   'home.outroBody': {
@@ -129,11 +125,17 @@ export const ui = {
     en: 'Open-source software, game patches and small web work.',
   },
 
-  'blog.title': { tr: 'Blog', en: 'Blog' },
-  'blog.lead': {
-    tr: 'Oyun tasarımı, geliştirme günlükleri ve araç yaparken öğrendiklerim.',
-    en: 'Game design, devlogs and what I learn while building tools.',
+  'pando.lead': {
+    tr: 'Yazılım geliştiricisi olarak geliştirdiğim projeler',
+    en: 'Projects I have built as a software developer',
   },
+  'pando.nav.software': { tr: 'Yazılım', en: 'Software' },
+  'pando.nav.patches': { tr: 'Yamalar', en: 'Patches' },
+  'pando.nav.web': { tr: 'Web', en: 'Web' },
+  'pando.patches': { tr: 'Türkçe Yamalar', en: 'Turkish Patches' },
+  'pando.words': { tr: 'kelime Türkçeleşti', en: 'words now in Turkish' },
+  'pando.lines': { tr: 'satır', en: 'lines' },
+  'pando.games': { tr: 'Oyunlar: Tuz Limon', en: 'Games: Tuz Limon' },
 
   'status.active': { tr: 'Geliştiriliyor', en: 'In development' },
   'status.released': { tr: 'Yayında', en: 'Released' },
@@ -149,7 +151,6 @@ export const ui = {
   'detail.gallery': { tr: 'Görseller', en: 'Gallery' },
   'detail.clips': { tr: 'Oynanış', en: 'Gameplay' },
   'detail.team': { tr: 'Ekip', en: 'Team' },
-  'detail.posts': { tr: 'İlgili yazılar', en: 'Related posts' },
   'detail.readme': { tr: 'GitHub’dan', en: 'From GitHub' },
   'detail.readmeOtherLang': {
     tr: 'README yalnızca İngilizce.',

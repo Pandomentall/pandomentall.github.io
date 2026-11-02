@@ -3,7 +3,6 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 // Layout:
-//   src/content/blog/{tr,en}/<slug>.md                 one file per language, linked by translationKey
 //   src/content/projects/<slug>/{tr,en}.md + images    tech zone (tiles → detail page)
 //   src/content/games/<slug>/{tr,en}.md + images       game zone (rows → detail page)
 // A project/game must exist in both languages (detail pages link to each other).
@@ -47,31 +46,15 @@ const common = (image: SchemaContext['image']) => ({
   award: z.string().optional(),
 });
 
-const blog = defineCollection({
-  loader: glob({ pattern: '{tr,en}/**/*.md', base: './src/content/blog' }),
-  schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      description: z.string(),
-      lang,
-      translationKey: z.string(),
-      date: z.coerce.date(),
-      updated: z.coerce.date().optional(),
-      tags: z.array(z.string()).default([]),
-      cover: image().optional(),
-      // Slug of a project or game this post belongs to; listed on that detail page.
-      about: z.string().optional(),
-      zone: z.enum(['cv', 'game', 'tech']).default('cv'),
-      draft: z.boolean().default(false),
-    }),
-});
-
 const projects = defineCollection({
   loader: glob({ pattern: '*/{tr,en}.md', base: './src/content/projects' }),
   schema: ({ image }) =>
     z.object({
       ...common(image),
       kind: z.enum(['software', 'tool', 'localization', 'web', 'other']),
+      // Localization size; the projects page adds these up.
+      lines: z.number().optional(),
+      words: z.number().optional(),
       logo: image().optional(),
       // Fallback tile when there is no logo image.
       monogram: z.object({ text: z.string().max(3), color: z.string() }).optional(),
@@ -92,4 +75,4 @@ const games = defineCollection({
     }),
 });
 
-export const collections = { blog, projects, games };
+export const collections = { projects, games };

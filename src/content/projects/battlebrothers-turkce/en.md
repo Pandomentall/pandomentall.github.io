@@ -5,6 +5,8 @@ lang: en
 kind: localization
 status: released
 order: 4
+lines: 12697
+words: 543384
 monogram: { text: BB, color: "#c9a227" }
 repo: Pandomentall/BattleBrothersTurkceYama-Kurulum
 readme: README.md

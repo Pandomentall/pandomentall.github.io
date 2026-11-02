@@ -1,6 +1,6 @@
 ---
 // Detail page shared by projects (tech zone) and games (game zone):
-// hero · facts · links · our description · team · gallery · GitHub README · related posts · prev/next.
+// hero · facts · links · our description · team · gallery · GitHub README · prev/next.
 import { getImage } from 'astro:assets';
 import FitImage from './FitImage.astro';
 import { render } from 'astro:content';
@@ -14,7 +14,7 @@ import World from '@tabler/icons/outline/world.svg';
 import Itch from '@tabler/icons/outline/brand-itch.svg';
 import Steam from '@tabler/icons/outline/brand-steam.svg';
 import { getReadmeHtml, getRepo } from '../lib/github';
-import { postsAbout, slugOf, type Work, type WorkKind } from '../lib/works';
+import { slugOf, type Work, type WorkKind } from '../lib/works';
 import { pathFor, t, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -34,7 +34,6 @@ const project = isGame ? null : (entry as Extract<Work, { collection: 'projects'
 const { Content } = await render(entry);
 const repo = d.repo ? await getRepo(d.repo) : null;
 const readme = d.repo && d.readme ? await getReadmeHtml(d.repo, d.readme) : null;
-const posts = await postsAbout(slug, lang);
 
 const locale = lang === 'tr' ? 'tr-TR' : 'en-GB';
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString(locale, { year: 'numeric', month: 'short' });
@@ -216,22 +215,6 @@ const accent = game ? `--a1:${game.data.accent[0]};--a2:${game.data.accent[1]}` 
               {t(lang, 'detail.readmeMore')}
             </button>
           </div>
-        </section>
-      )
-    }
-
-    {
-      posts.length > 0 && (
-        <section class="block" aria-labelledby="posts-h">
-          <h2 id="posts-h">{t(lang, 'detail.posts')}</h2>
-          <ul class="posts">
-            {posts.map((p) => (
-              <li>
-                <a href={`${lang === 'tr' ? '' : '/en'}/blog/${p.id.split('/').pop()}`}>{p.data.title}</a>
-                <span>{p.data.date.toLocaleDateString(locale)}</span>
-              </li>
-            ))}
-          </ul>
         </section>
       )
     }
@@ -517,24 +500,6 @@ const accent = game ? `--a1:${game.data.accent[0]};--a2:${game.data.accent[1]}` 
     .gallery a:hover :global(.fit__fill) {
       transform: scale(1.06);
     }
-  }
-
-  .posts {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .posts li {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.5rem 0;
-    border-bottom: 1px solid var(--border-soft);
-  }
-  .posts span {
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
   }
 
   /* prose: our description + the README */

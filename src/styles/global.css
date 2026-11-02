@@ -69,6 +69,22 @@
   --font-display: 'Bricolage Grotesque Variable', var(--font);
 }
 
+/* The projects page wears the Pandomental press kit: night, cream, moon blue, Cinzel. */
+[data-zone='pandomental'] {
+  --bg: #141820;
+  --surface: #1a1f2a;
+  --surface-2: #232936;
+  --border: #39414f;
+  --border-soft: #2a303d;
+  --text: #ece5d6;
+  --muted: #aab3bf;
+  --cream: #ece5d6;
+  --night: #141820;
+  --moon: #8cc8ec;
+  --deep-blue: #2f6f9f;
+  --font-display: 'Cinzel Variable', Georgia, serif;
+}
+
 *,
 *::before,
 *::after {
