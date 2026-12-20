@@ -5,8 +5,6 @@ lang: en
 kind: localization
 status: released
 order: 2
-lines: 6681
-words: 49061
 monogram: { text: PS, color: "#e8b93c" }
 repo: Pandomentall/ProbablyStolenTurkceYama-Kurulum
 readme: README.md

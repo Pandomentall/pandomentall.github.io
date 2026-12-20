@@ -125,18 +125,6 @@ export const ui = {
     en: 'Open-source software, game patches and small web work.',
   },
 
-  'pando.lead': {
-    tr: 'Yazılım geliştiricisi olarak geliştirdiğim projeler',
-    en: 'Projects I have built as a software developer',
-  },
-  'pando.nav.software': { tr: 'Yazılım', en: 'Software' },
-  'pando.nav.patches': { tr: 'Yamalar', en: 'Patches' },
-  'pando.nav.web': { tr: 'Web', en: 'Web' },
-  'pando.patches': { tr: 'Türkçe Yamalar', en: 'Turkish Patches' },
-  'pando.words': { tr: 'kelime Türkçeleşti', en: 'words now in Turkish' },
-  'pando.lines': { tr: 'satır', en: 'lines' },
-  'pando.games': { tr: 'Oyunlar: Tuz Limon', en: 'Games: Tuz Limon' },
-
   'status.active': { tr: 'Geliştiriliyor', en: 'In development' },
   'status.released': { tr: 'Yayında', en: 'Released' },
   'status.prototype': { tr: 'Prototip', en: 'Prototype' },

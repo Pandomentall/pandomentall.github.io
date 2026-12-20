@@ -1,594 +1,73 @@
 ---
-// Pandomental's shop front: the projects list in the press-kit identity (night, cream, moon blue,
-// Cinzel; the name in big type is always the logo file, never set in Cinzel). One motif: the raven's
-// wireframe tail leaves the moon and runs down the page as a constellation, each project a node.
-import '@fontsource-variable/cinzel';
+// Tech zone list: wide row cards (WorkRow), same structure as games but in the calm
+// "workbench" universe: rounded corners, sans headings, each project's own colours and effect.
 import Base from '../layouts/Base.astro';
-import EmailLink from './EmailLink.astro';
-import FitImage from './FitImage.astro';
-import ProjectLogo from './ProjectLogo.astro';
-import { activeSocials } from '../data/site';
+import WorkRow from './WorkRow.astro';
 import { listWorks, slugOf } from '../lib/works';
-import { other, pathFor, t, type Lang } from '../i18n/ui';
+import { pathFor, t, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const alt = other(lang);
-const locale = lang === 'tr' ? 'tr-TR' : 'en-US';
-
 const projects = await listWorks('projects', lang);
-const groups = [
-  { id: 'yazilim', title: t(lang, 'pando.nav.software'), items: projects.filter((p) => p.data.kind === 'software' || p.data.kind === 'tool') },
-  { id: 'yamalar', title: t(lang, 'pando.patches'), items: projects.filter((p) => p.data.kind === 'localization') },
-  { id: 'web', title: t(lang, 'pando.nav.web'), items: projects.filter((p) => p.data.kind === 'web' || p.data.kind === 'other') },
-];
-const patches = groups[1].items;
-const sum = (key: 'lines' | 'words') => patches.reduce((n, p) => n + (p.data[key] ?? 0), 0).toLocaleString(locale);
-const links = activeSocials.filter((s) => s.id === 'github' || s.id === 'linkedin');
 ---
 
-<Base
-  lang={lang}
-  route="projects"
-  zone="pandomental"
-  bare
-  favicon="/pandomental/favicon.svg"
-  socialImage="/pandomental/og.png"
-  title={`Pandomental: ${t(lang, 'projects.title')} — Ender Aygün`}
-  description={t(lang, 'projects.lead')}
->
-  <div class="sky" data-sky>
-    <svg class="sky__lines" aria-hidden="true"><path class="sky__path" pathLength="1"></path></svg>
+<Base lang={lang} route="projects" zone="tech" title={`${t(lang, 'projects.title')} — Ender Aygün`} description={t(lang, 'projects.lead')}>
+  <div class="container container--wide projects">
+    <header class="head">
+      <p class="label">~/{lang === 'tr' ? 'projeler' : 'projects'}</p>
+      <h1>{t(lang, 'projects.title')}</h1>
+      <p class="head__lead">{t(lang, 'projects.lead')}</p>
+    </header>
 
-    <section class="hero" id="top">
-      <nav class="bar" aria-label={t(lang, 'projects.title')}>
-        <a class="bar__home" href={pathFor('home', lang)} aria-label={t(lang, 'studio.site')}>
-          <img src="/pandomental/symbol-cream.svg" alt="" width="40" height="40" />
-        </a>
-        <span class="bar__links">
-          <a href="#yazilim">{t(lang, 'pando.nav.software')}</a>
-          <a href="#yamalar">{t(lang, 'pando.nav.patches')}</a>
-          <a href="#web">{t(lang, 'pando.nav.web')}</a>
-          <a href="#iletisim">{t(lang, 'studio.contact')}</a>
-          <a class="bar__lang" href={pathFor('projects', alt)} hreflang={alt} lang={alt} aria-label={t(lang, 'lang.switchLabel')}>
-            {alt.toUpperCase()}
-          </a>
-        </span>
-      </nav>
-
-      <h1 class="hero__name">
-        <img src="/pandomental/logo-cream.svg" alt="Pandomental" width="1821" height="339" />
-      </h1>
-
-      <div class="hero__stage">
-        <p class="hero__lead">{t(lang, 'pando.lead')}</p>
-        <img class="hero__moon" data-tail src="/pandomental/raven-moon.webp" alt="" width="1024" height="1024" />
-      </div>
-    </section>
-
-    {
-      groups.map((g, gi) => (
-        <section class:list={['group', `group--${g.id}`]} id={g.id}>
-          <header class="group__head">
-            <h2>{g.title}</h2>
-            {g.id === 'yamalar' && (
-              <p class="group__stat">
-                <b>{sum('words')}</b> {t(lang, 'pando.words')}
-                <span>{sum('lines')} {t(lang, 'pando.lines')}</span>
-              </p>
-            )}
-          </header>
-          <ul class="cards">
-            {g.items.map((p) => (
-              <li class="row-wrap" data-fx={p.data.fx} style={`--a1:${p.data.accent[0]};--a2:${p.data.accent[1]}`}>
-                {p.data.fx && <canvas class="row__fx" aria-hidden="true" />}
-                <span class="node" data-node aria-hidden="true" />
-                <a class="row" href={pathFor('projects', lang, slugOf(p))}>
-                  <div class="row__media">
-                    {p.data.thumb ? (
-                      <FitImage src={p.data.thumb} width={gi === 0 ? 1100 : 720} />
-                    ) : (
-                      <ProjectLogo entry={p} size={96} />
-                    )}
-                  </div>
-                  <div class="row__body">
-                    <h3>
-                      {p.data.logo && <ProjectLogo entry={p} size={34} />}
-                      {p.data.title}
-                    </h3>
-                    <p class="row__summary">{p.data.summary}</p>
-                    <p class="row__tags">
-                      {p.data.tags.slice(0, 3).map((tag) => <span>{tag}</span>)}
-                    </p>
-                  </div>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))
-    }
-    <span class="sky__end" data-node aria-hidden="true"></span>
+    <ul class="rows">
+      {
+        projects.map((p, i) => (
+          <li>
+            <WorkRow item={p} index={i} href={pathFor('projects', lang, slugOf(p))} lang={lang} />
+          </li>
+        ))
+      }
+    </ul>
   </div>
-
-  <footer class="end" id="iletisim">
-    <div class="wrap end__grid">
-      <img class="end__logo" src="/pandomental/logo-night.svg" alt="Pandomental" width="1821" height="339" loading="lazy" />
-      <div class="end__contact">
-        <h2>{t(lang, 'studio.contact')}</h2>
-        <EmailLink lang={lang} />
-        <ul>
-          {links.map((s) => <li><a href={s.url}>{s.label}</a></li>)}
-          <li><a href={pathFor('tuzlimon', lang)}>{t(lang, 'pando.games')}</a></li>
-          <li><a href={pathFor('home', lang)}>{t(lang, 'studio.site')}</a></li>
-        </ul>
-      </div>
-    </div>
-  </footer>
 </Base>
 
-<script>
-  import { attachFx } from '../scripts/fx';
-  document.querySelectorAll<HTMLElement>('.row-wrap[data-fx]').forEach(attachFx);
-
-  // The constellation: from the raven's tail through every project node. Small seeded triangles
-  // beside each segment echo the wireframe tail. Fully redrawn when the layout changes.
-  const sky = document.querySelector<HTMLElement>('[data-sky]')!;
-  const svg = sky.querySelector<SVGSVGElement>('.sky__lines')!;
-  const path = svg.querySelector('path')!;
-  const moon = sky.querySelector<HTMLElement>('[data-tail]')!;
-  const stars: SVGCircleElement[] = [];
-
-  const draw = () => {
-    const box = sky.getBoundingClientRect();
-    svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
-    svg.setAttribute('width', String(box.width));
-    svg.setAttribute('height', String(box.height));
-
-    // Where the wireframe tail meets the moon's rim, in image fractions.
-    const m = moon.getBoundingClientRect();
-    const points = [{ x: m.left - box.left + m.width * 0.79, y: m.top - box.top + m.height * 0.84 }];
-    sky.querySelectorAll<HTMLElement>('[data-node]').forEach((n) => {
-      const r = n.getBoundingClientRect();
-      points.push({ x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height / 2 });
-    });
-
-    let seed = 7;
-    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    let d = `M${points[0].x} ${points[0].y}`;
-    const dots: { x: number; y: number }[] = [];
-    for (let i = 1; i < points.length; i++) {
-      const a = points[i - 1];
-      const b = points[i];
-      d += `L${b.x} ${b.y}`;
-      const len = Math.hypot(b.x - a.x, b.y - a.y);
-      for (let k = 0; k < 2; k++) {
-        const t = 0.25 + 0.5 * rnd();
-        const side = (rnd() < 0.5 ? -1 : 1) * (24 + rnd() * Math.min(70, box.width * 0.08));
-        const nx = (a.y - b.y) / (len || 1);
-        const ny = (b.x - a.x) / (len || 1);
-        const px = a.x + (b.x - a.x) * t;
-        const py = a.y + (b.y - a.y) * t;
-        const star = { x: Math.max(4, Math.min(box.width - 4, px + nx * side)), y: py + ny * side };
-        const back = 0.1 + rnd() * 0.08;
-        d += `M${px} ${py}L${star.x} ${star.y}L${a.x + (b.x - a.x) * (t + back)} ${a.y + (b.y - a.y) * (t + back)}`;
-        dots.push(star);
-      }
-      d += `M${b.x} ${b.y}`;
-    }
-    path.setAttribute('d', d);
-
-    while (stars.length < dots.length) {
-      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      c.setAttribute('r', '2.2');
-      c.setAttribute('class', 'sky__star');
-      svg.append(c);
-      stars.push(c);
-    }
-    dots.forEach((p, i) => {
-      stars[i].setAttribute('cx', String(p.x));
-      stars[i].setAttribute('cy', String(p.y));
-    });
-  };
-
-  new ResizeObserver(draw).observe(sky);
-  draw();
-</script>
-
 <style>
-  :global(html[data-zone='pandomental']) {
-    scroll-padding-top: 1.5rem;
+  .projects {
+    padding-top: 2rem;
+    --row-radius: 14px;
   }
-  .sky,
-  .end {
-    --pad: clamp(1rem, 3vw, 2.5rem);
-  }
-  .sky {
-    position: relative;
-    isolation: isolate;
-    overflow-x: clip;
-    padding-bottom: clamp(3rem, 7vw, 6rem);
-    /* three star tiles of different sizes, so the pattern never reads as a grid */
-    background-image:
-      radial-gradient(1px 1px at 37px 61px, #ece5d6b0, transparent),
-      radial-gradient(1px 1px at 211px 143px, #8cc8ecb0, transparent),
-      radial-gradient(1.5px 1.5px at 113px 283px, #ece5d690, transparent);
-    background-size:
-      313px 317px,
-      487px 491px,
-      701px 709px;
-  }
-  .sky__lines {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-  }
-  .sky__path {
-    fill: none;
-    stroke: #ece5d6;
-    stroke-opacity: 0.42;
-    stroke-width: 1.2;
-    stroke-linejoin: round;
-    stroke-dasharray: 1;
-  }
-  .sky :global(.sky__star) {
-    fill: #ece5d6;
-    opacity: 0.7;
-  }
-  @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .sky__path {
-        animation: pd-draw linear both;
-        animation-timeline: scroll(root);
-      }
+  @media (min-width: 760px) {
+    .projects {
+      padding-top: 3.5rem;
     }
   }
-  @keyframes pd-draw {
-    from {
-      stroke-dashoffset: 0.82;
-    }
-    to {
-      stroke-dashoffset: 0;
-    }
+  .head .label {
+    color: var(--blue);
   }
-  .sky__end {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--cream);
-    transform: translate(-50%, 50%);
+  .head h1 {
+    margin: 0.3rem 0 0.6rem;
+    font-size: clamp(2.2rem, 6vw, 3rem);
+    font-weight: 650;
+    letter-spacing: -0.035em;
   }
-
-  /* ---------- hero: logo on top, the raven moon below it ---------- */
-  .hero {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(1.25rem, 3vw, 2.5rem);
-    padding: 1rem var(--pad) 0;
-    max-width: 96rem;
-    margin-inline: auto;
+  .head__lead {
+    max-width: 38rem;
+    color: var(--muted);
   }
-  @media (min-width: 900px) {
-    .hero {
-      min-height: 100svh;
-    }
-  }
-  .bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  .rows {
+    display: grid;
     gap: 1rem;
-  }
-  .bar__home {
-    flex: none;
-  }
-  .bar__home img {
-    display: block;
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-  .bar__links {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 0.35rem 1.1rem;
-  }
-  .bar a {
-    color: var(--text);
-    font-size: 0.95rem;
-    font-weight: 550;
-    text-decoration: none;
-  }
-  .bar__links a:hover {
-    color: var(--moon);
-  }
-  .bar a.bar__lang {
-    padding: 0.05rem 0.55rem;
-    border: 1.5px solid var(--cream);
-    border-radius: 999px;
-    font-size: 0.8rem;
-  }
-  .hero__name {
-    margin: 0;
-  }
-  .hero__name img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .hero__stage {
-    flex: 1;
-    display: grid;
-    gap: 1.5rem;
-    justify-items: center;
-    text-align: center;
-  }
-  @media (min-width: 900px) {
-    .hero__stage {
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      justify-items: start;
-      text-align: left;
-      padding-bottom: 2rem;
-    }
-  }
-  .hero__lead {
-    margin: 0;
-    max-width: 30rem;
-    font-size: clamp(1.1rem, 2vw, 1.5rem);
-    line-height: 1.4;
-  }
-  .hero__moon {
-    display: block;
-    --moon-size: min(82vw, 52svh);
-    width: var(--moon-size);
-    height: var(--moon-size);
-  }
-  @media (min-width: 900px) {
-    .hero__moon {
-      --moon-size: clamp(16rem, calc(100svh - 21vw - 7rem), 38vw);
-      margin-right: 6vw;
-    }
-  }
-
-  /* ---------- project groups ---------- */
-  .group {
-    max-width: 82rem;
-    margin: clamp(4rem, 9vw, 7.5rem) auto 0;
-    padding-inline: var(--pad);
-  }
-  .group__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem 2rem;
-    padding: 0 0 clamp(2rem, 4vw, 3rem);
-  }
-  .group__head h2,
-  .end h2 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 5.5vw, 4rem);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: 0.01em;
-  }
-  /* night behind the text, so the constellation passes under the headings */
-  .group__head > * {
-    background: var(--night);
-    box-shadow: 0 0 0 0.5rem var(--night);
-  }
-  .group__stat {
-    margin: 0;
-    color: var(--muted);
-    font-size: 1.05rem;
-  }
-  .group__stat b {
-    color: var(--moon);
-    font-family: var(--font-display);
-    font-size: clamp(1.5rem, 3vw, 2.25rem);
-    font-weight: 700;
-  }
-  .group__stat span {
-    display: block;
-    font-size: 0.92rem;
-  }
-  @media (min-width: 760px) {
-    .group__stat span {
-      text-align: right;
-    }
-  }
-  .cards {
-    display: grid;
-    gap: 2.75rem;
-    margin: 0;
+    margin: 1.75rem 0 0;
     padding: 0;
     list-style: none;
   }
-
-  /* ---------- project card: wears its own colour only on hover ---------- */
-  .row-wrap {
-    position: relative;
-  }
-  /* the line zigzags: down from the moon on the right, across the patches, back to the right */
-  @media (min-width: 900px) {
-    .group--yamalar .row-wrap {
-      width: 88%;
-    }
-    .group--yamalar .row-wrap:nth-child(even) {
-      margin-left: auto;
-    }
-    .group--yamalar .row-wrap:nth-child(even) .row {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    }
-    .group--yamalar .row-wrap:nth-child(even) .row__media {
-      order: 2;
-    }
-    .group--yamalar .row-wrap:nth-child(even) .node,
-    .group--yazilim .node,
-    .group--web .node {
-      left: auto;
-      right: -4px;
-    }
-  }
-  .row__fx {
-    display: none;
-    position: absolute;
-    top: -34px;
-    left: -18px;
-    width: calc(100% + 36px);
-    height: calc(100% + 68px);
-    z-index: 2;
-    pointer-events: none;
-  }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .row__fx {
-      display: block;
-    }
-  }
-  .node {
-    position: absolute;
-    top: -4px;
-    left: -4px;
-    z-index: 3;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--cream);
-    transition:
-      background 200ms,
-      transform 200ms;
-    pointer-events: none;
-  }
-  .row-wrap:hover .node {
-    background: var(--a1);
-    transform: scale(1.6);
-  }
-  .row {
-    display: grid;
-    overflow: hidden;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 3px;
-    color: var(--text);
-    text-decoration: none;
-    transition: border-color 200ms;
-  }
-  .row:hover {
-    border-color: var(--a1);
-  }
-  .row:focus-visible {
-    outline: 2px solid var(--moon);
-    outline-offset: 3px;
-  }
+  /* room for the hover halo between cards (34px, see WorkRow) */
   @media (min-width: 760px) {
-    .row {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    .rows {
+      gap: 2.75rem;
+      margin-top: 2.75rem;
     }
-    .group--yazilim .row {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    }
-  }
-  .row__media {
-    display: grid;
-    place-items: center;
-    min-height: 12rem;
-    aspect-ratio: 16 / 9;
-    background: #0e1117;
-  }
-  .row__media :global(.fit) {
-    width: 100%;
-    height: 100%;
-  }
-  .row__body {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.7rem;
-    padding: clamp(1.1rem, 2.5vw, 2rem);
-  }
-  .row h3 {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.3rem, 2.4vw, 1.9rem);
-    font-weight: 700;
-    line-height: 1.15;
-  }
-  .row__summary {
-    margin: 0;
-    color: var(--muted);
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-  .row__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 0.9rem;
-    margin: 0.2rem 0 0;
-    color: var(--moon);
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-  }
-
-  /* ---------- contact: the moon's own cream ---------- */
-  .end {
-    padding: clamp(3rem, 7vw, 5.5rem) 0;
-    background: var(--cream);
-    color: var(--night);
-  }
-  .wrap {
-    width: min(100% - 2 * var(--pad), 82rem);
-    margin-inline: auto;
-  }
-  .end__grid {
-    display: grid;
-    gap: 2.5rem;
-    align-items: end;
-  }
-  @media (min-width: 900px) {
-    .end__grid {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-      gap: 4rem;
-    }
-  }
-  .end__logo {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .end h2 {
-    font-size: clamp(1.5rem, 3vw, 2.25rem);
-    margin-bottom: 0.6rem;
-  }
-  .end :global(.email__link),
-  .end a {
-    color: var(--deep-blue);
-    font-weight: 600;
-  }
-  .end :global(.email__link) {
-    overflow-wrap: anywhere;
-  }
-  .end ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem 1.1rem;
-    margin: 0.7rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .end :focus-visible {
-    outline: 2px solid var(--night);
-    outline-offset: 2px;
   }
 </style>

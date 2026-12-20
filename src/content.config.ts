@@ -52,9 +52,6 @@ const projects = defineCollection({
     z.object({
       ...common(image),
       kind: z.enum(['software', 'tool', 'localization', 'web', 'other']),
-      // Localization size; the projects page adds these up.
-      lines: z.number().optional(),
-      words: z.number().optional(),
       logo: image().optional(),
       // Fallback tile when there is no logo image.
       monogram: z.object({ text: z.string().max(3), color: z.string() }).optional(),

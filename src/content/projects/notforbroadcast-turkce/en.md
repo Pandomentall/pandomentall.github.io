@@ -5,8 +5,6 @@ lang: en
 kind: localization
 status: released
 order: 3
-lines: 59214
-words: 331379
 logo: ./logo.png
 repo: Pandomentall/NotForBroadcastTurkceYama-Kurulum
 readme: README.md

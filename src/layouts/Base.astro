@@ -29,7 +29,7 @@ import { other, pathFor, t, type Lang, type RouteKey } from '../i18n/ui';
 import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 import geistLatinExt from '@fontsource-variable/geist/files/geist-latin-ext-wght-normal.woff2?url';
 
-export type Zone = 'cv' | 'game' | 'tech' | 'studio' | 'pandomental';
+export type Zone = 'cv' | 'game' | 'tech' | 'studio';
 
 interface Props {
   lang: Lang;
@@ -51,7 +51,7 @@ interface Props {
 const { lang, route, item, zone = 'cv', title, description, noindex = false, bare = false, favicon, socialImage } =
   Astro.props;
 const backdrop =
-  Astro.props.backdrop ?? ({ cv: 'constellation', game: 'grid', tech: 'workbench', studio: 'none', pandomental: 'none' } as const)[zone];
+  Astro.props.backdrop ?? ({ cv: 'constellation', game: 'grid', tech: 'workbench', studio: 'none' } as const)[zone];
 
 const alt = other(lang);
 const nav: { key: RouteKey; label: string; zone: Zone }[] = [
@@ -70,7 +70,7 @@ const ogImage = abs(socialImage ?? `/og/cv-${lang}.png`);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content={zone === 'studio' ? '#fde327' : zone === 'pandomental' ? '#141820' : zone === 'game' ? '#232940' : zone === 'tech' ? '#34414f' : '#2e3844'} />
+    <meta name="theme-color" content={zone === 'studio' ? '#fde327' : zone === 'game' ? '#232940' : zone === 'tech' ? '#34414f' : '#2e3844'} />
     <title>{title}</title>
     <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={geistLatinExt} as="font" type="font/woff2" crossorigin />
