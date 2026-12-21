@@ -12,6 +12,7 @@ import Github from '@tabler/icons/outline/brand-github.svg';
 import Download from '@tabler/icons/outline/download.svg';
 import World from '@tabler/icons/outline/world.svg';
 import Itch from '@tabler/icons/outline/brand-itch.svg';
+import Play from '@tabler/icons/outline/player-play.svg';
 import Steam from '@tabler/icons/outline/brand-steam.svg';
 import { getReadmeHtml, getRepo } from '../lib/github';
 import { slugOf, type Work, type WorkKind } from '../lib/works';
@@ -55,6 +56,7 @@ if (repo?.release && repo.release.downloads > 0)
 if (repo?.language) facts.push([t(lang, 'fact.language'), repo.language]);
 
 const links = [
+  d.links.play && { href: d.links.play, label: t(lang, 'detail.play'), Icon: Play, primary: true },
   d.links.itch && { href: d.links.itch, label: t(lang, 'detail.itch'), Icon: Itch, primary: true },
   d.links.download && { href: d.links.download, label: t(lang, 'detail.download'), Icon: Download, primary: true },
   d.links.steam && { href: d.links.steam, label: t(lang, 'detail.steam'), Icon: Steam, primary: false },

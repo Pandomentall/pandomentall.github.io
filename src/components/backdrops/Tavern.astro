@@ -1,0 +1,136 @@
+---
+// Velmor detail backdrop: the tavern table after dark. Two candles breathing low at the sides,
+// gold dust drifting through their light, and now and then a coin glinting in the dark.
+// Very translucent; reduced motion: one still frame, no breathing.
+---
+
+<div class="backdrop tavern" aria-hidden="true">
+  <div class="tavern__candle tavern__candle--left"></div>
+  <div class="tavern__candle tavern__candle--right"></div>
+  <canvas class="tavern__canvas"></canvas>
+</div>
+
+<script>
+  import { fitCanvas, reducedMotion } from '../../scripts/parlavan';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('.tavern__canvas');
+  if (canvas) start(canvas);
+
+  function start(canvas: HTMLCanvasElement) {
+    type Mote = { x: number; y: number; vx: number; vy: number; r: number; phase: number };
+    type Glint = { x: number; y: number; r: number; life: number; age: number };
+    let ctx = fitCanvas(canvas);
+    let w = canvas.clientWidth;
+    let h = canvas.clientHeight;
+    let motes: Mote[] = [];
+    let glints: Glint[] = [];
+
+    const spawnGlint = (): Glint => {
+      const life = 1.6 + Math.random() * 1.6;
+      return {
+        x: Math.random() * w,
+        y: h * (0.45 + Math.random() * 0.52),
+        r: 4 + Math.random() * 6,
+        life,
+        age: -Math.random() * 9, // waits in the dark first
+      };
+    };
+
+    const reset = () => {
+      ctx = fitCanvas(canvas);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      motes = Array.from({ length: Math.min(70, Math.round((w * h) / 18000)) }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: -4 + Math.random() * 8,
+        vy: -3 - Math.random() * 7,
+        r: 0.6 + Math.random() * 1.2,
+        phase: Math.random() * 6.3,
+      }));
+      glints = Array.from({ length: Math.min(9, Math.max(3, Math.round(w / 160))) }, spawnGlint);
+    };
+
+    const draw = (t: number) => {
+      ctx.clearRect(0, 0, w, h);
+      for (const m of motes) {
+        // brighter near the candles at the lower corners
+        const side = Math.abs(m.x / w - 0.5) * 2;
+        const a = (0.08 + 0.4 * side * (m.y / h)) * (0.7 + 0.3 * Math.sin(t * 0.8 + m.phase));
+        ctx.fillStyle = `rgba(240,200,110,${a.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      for (const g of glints) {
+        if (g.age <= 0) continue;
+        const k = Math.sin((Math.PI * g.age) / g.life);
+        const r = g.r * k;
+        if (r < 0.2) continue;
+        ctx.fillStyle = `rgba(255,226,150,${(0.5 * k).toFixed(3)})`;
+        ctx.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const q = i % 2 ? r * 0.18 : r;
+          const an = (i * Math.PI) / 4;
+          ctx.lineTo(g.x + Math.cos(an) * q, g.y + Math.sin(an) * q);
+        }
+        ctx.fill();
+      }
+    };
+
+    reset();
+    addEventListener('resize', reset);
+
+    if (reducedMotion()) {
+      glints.forEach((g) => (g.age = g.life / 2));
+      draw(0);
+      return;
+    }
+
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      for (const m of motes) {
+        m.x = (m.x + m.vx * dt + w) % w;
+        m.y = (m.y + m.vy * dt + h) % h;
+      }
+      for (let i = 0; i < glints.length; i++) {
+        glints[i].age += dt;
+        if (glints[i].age > glints[i].life) glints[i] = spawnGlint();
+      }
+      draw(now / 1000);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+</script>
+
+<style>
+  .tavern__canvas,
+  .tavern__candle {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .tavern__candle--left {
+    background: radial-gradient(ellipse 42% 55% at 2% 96%, rgb(240 150 58 / 0.24), transparent 70%);
+  }
+  .tavern__candle--right {
+    background: radial-gradient(ellipse 36% 48% at 99% 84%, rgb(216 80 90 / 0.2), transparent 70%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tavern__candle {
+      animation: candle 4.2s ease-in-out infinite alternate;
+    }
+    .tavern__candle--right {
+      animation-duration: 5.3s;
+    }
+  }
+  @keyframes candle {
+    to {
+      opacity: 0.72;
+    }
+  }
+</style>

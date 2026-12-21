@@ -18,14 +18,22 @@ const { lang } = Astro.props;
 const alt = other(lang);
 
 const games = await listWorks('games', lang);
-const lead = games[0];
-const earlier = games.slice(1);
-const steam = lead.data.links.steam;
-const itch = earlier.find((g) => g.data.links.itch)?.data.links.itch;
-// Full-size versions for the gallery links (opened in a new tab).
-const gallery = await Promise.all(
-  lead.data.gallery.map(async (g) => ({ ...g, full: (await getImage({ src: g.src, width: 1600, format: 'webp' })).src })),
+// Games with a `showcase` get their own section, the rest are cards.
+const earlier = games.filter((g) => !g.data.showcase);
+const featured = await Promise.all(
+  games.flatMap((g) => (g.data.showcase ? [{ g, show: g.data.showcase }] : [])).map(async ({ g, show }) => ({
+    slug: slugOf(g),
+    d: g.data,
+    show,
+    href: g.data.links.play ?? g.data.links.steam ?? pathFor('games', lang, slugOf(g)),
+    // Full-size versions for the gallery links (opened in a new tab).
+    gallery: await Promise.all(
+      g.data.gallery.map(async (i) => ({ ...i, full: (await getImage({ src: i.src, width: 1600, format: 'webp' })).src })),
+    ),
+  })),
 );
+const steam = featured.find((f) => f.d.links.steam)?.d.links.steam;
+const itch = earlier.find((g) => g.data.links.itch)?.data.links.itch;
 ---
 
 <Base
@@ -60,61 +68,64 @@ const gallery = await Promise.all(
     </h1>
   </section>
 
-  <section class="lead" id="oyunlar">
-    <div class="wrap lead__grid">
-      <div class="lead__text">
-        <p class="stamp">{t(lang, 'studio.now')}</p>
-        <h2>{lead.data.title}</h2>
-        <p class="lead__with">{t(lang, 'studio.with')}</p>
-        <p class="lead__sum">{lead.data.summary}</p>
-        <div class="lead__cta">
-          {steam && <a class="btn btn--lemon" href={steam}>{t(lang, 'studio.wishlist')}</a>}
-          <a class="btn btn--line" href={pathFor('games', lang, slugOf(lead))}>{t(lang, 'studio.details')}</a>
-        </div>
-      </div>
-      <a class="lead__clip" href={steam}>
-        <video
-          data-clip
-          src="/tuzlimon/leeway-outro.webm"
-          poster="/tuzlimon/leeway-outro.webp"
-          width="1280"
-          height="720"
-          muted
-          loop
-          playsinline
-          preload="metadata"
-          aria-label={lead.data.title}
-        ></video>
-      </a>
-    </div>
-    <div class="wrap lead__media">
-      <h3>{t(lang, 'detail.clips')}</h3>
-      <ul class="clips">
-        {
-          lead.data.clips.map((c) => (
-            <li>
-              <figure>
-                <video src={c.src} muted loop playsinline preload="metadata" aria-label={c.title} data-clip />
-                <figcaption>{c.title}</figcaption>
-              </figure>
-            </li>
-          ))
-        }
-      </ul>
-      <h3>{t(lang, 'detail.gallery')}</h3>
-      <ul class="shots">
-        {
-          gallery.map((g) => (
-            <li>
-              <a href={g.full} target="_blank" rel="noopener">
-                <FitImage src={g.src} alt={g.alt} width={640} />
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
+  <div id="oyunlar">
+    {
+      featured.map(({ slug, d, show, href, gallery }) => (
+        <section class:list={['lead', `lead--${show.tone}`]} id={slug}>
+          <div class="wrap lead__grid">
+            <div class="lead__text">
+              <p class="stamp">{show.stamp}</p>
+              <h2>{d.title}</h2>
+              {show.credit && <p class="lead__with">{show.credit}</p>}
+              <p class="lead__sum">{d.summary}</p>
+              <div class="lead__cta">
+                {d.links.play && <a class="btn btn--lemon" href={d.links.play}>{t(lang, 'detail.play')}</a>}
+                {d.links.steam && <a class="btn btn--lemon" href={d.links.steam}>{t(lang, 'studio.wishlist')}</a>}
+                <a class="btn btn--line" href={pathFor('games', lang, slug)}>{t(lang, 'studio.details')}</a>
+              </div>
+            </div>
+            <a class="lead__clip" href={href}>
+              <video
+                data-clip
+                src={show.clip}
+                poster={show.poster}
+                width="1280"
+                height="720"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label={d.title}
+              />
+            </a>
+          </div>
+          <div class="wrap lead__media">
+            <h3>{t(lang, 'detail.clips')}</h3>
+            <ul class="clips">
+              {d.clips.map((c) => (
+                <li>
+                  <figure>
+                    <video src={c.src} muted loop playsinline preload="metadata" aria-label={c.title} data-clip />
+                    <figcaption>{c.title}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+            <h3>{t(lang, 'detail.gallery')}</h3>
+            <ul class="shots">
+              {gallery.map((g) => (
+                <li>
+                  <a href={g.full} target="_blank" rel="noopener">
+                    <FitImage src={g.src} alt={g.alt} width={640} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))
+    }
+  </div>
 
   <section class="earlier">
     <div class="wrap">
@@ -357,7 +368,7 @@ const gallery = await Promise.all(
     }
   }
 
-  // Leeway clips play only while on screen; with reduced motion they wait for the user.
+  // Game clips play only while on screen; with reduced motion they wait for the user.
   const clips = document.querySelectorAll<HTMLVideoElement>('video[data-clip]');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) clips.forEach((v) => (v.controls = true));
   else {
@@ -529,11 +540,20 @@ const gallery = await Promise.all(
     }
   }
 
-  /* ---------- the game in development ---------- */
+  /* ---------- showcased games ---------- */
   .lead {
     padding-block: clamp(3.5rem, 9vw, 7rem);
     background: var(--night);
     color: var(--cream);
+  }
+  /* Velmor: the dragon's red */
+  .lead--ember {
+    --border: #a5475a;
+    --muted: #f0d3cb;
+    background: #6b1a28;
+  }
+  .lead--ember .btn--line:not(:hover) {
+    background: transparent;
   }
   .lead__grid {
     display: grid;

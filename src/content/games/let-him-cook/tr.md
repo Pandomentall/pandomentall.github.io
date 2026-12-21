@@ -3,7 +3,7 @@ title: Let Him Cook
 summary: Sıra taşmadan yemekleri pişirip göndermeye çalıştığın, alan yönetimi odaklı bir arcade oyunu.
 lang: tr
 status: released
-order: 2
+order: 3
 genre: Arcade · alan yönetimi
 engine: Unity
 platforms: [Tarayıcı, Windows]

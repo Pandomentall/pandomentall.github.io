@@ -3,7 +3,7 @@ title: Firar
 summary: Polisten kaçan bir ailenin sürat teknesinde 100 saniye hayatta kalmaya çalıştığın 2.5D kaçış oyunu.
 lang: tr
 status: released
-order: 3
+order: 4
 genre: Macera · hayatta kalma
 platforms: [Windows]
 jam: Cat Jam (Indiecore)

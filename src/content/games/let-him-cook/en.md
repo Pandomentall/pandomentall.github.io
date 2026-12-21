@@ -3,7 +3,7 @@ title: Let Him Cook
 summary: A space-management arcade game about cooking and sending out dishes before the queue overflows.
 lang: en
 status: released
-order: 2
+order: 3
 genre: Arcade · space management
 engine: Unity
 platforms: [Browser, Windows]

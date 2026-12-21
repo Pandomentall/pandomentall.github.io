@@ -19,6 +19,8 @@ const links = z
     itch: z.url().optional(),
     steam: z.url().optional(),
     download: z.url().optional(),
+    // Playable straight in the browser at this address.
+    play: z.url().optional(),
   })
   .default({});
 
@@ -67,8 +69,18 @@ const games = defineCollection({
       engine: z.string().optional(),
       platforms: z.array(z.string()).default([]),
       jam: z.string().optional(),
+      // Gives the game its own full section on the Tuz Limon page; games without it are cards.
+      showcase: z
+        .object({
+          stamp: z.string(),
+          credit: z.string().optional(),
+          clip: z.string(),
+          poster: z.string(),
+          tone: z.enum(['night', 'ember']).default('night'),
+        })
+        .optional(),
       // Detail page backdrop; the games list always uses the zone's grid.
-      backdrop: z.enum(['grid', 'storm', 'kitchen', 'sea', 'orbit']).default('grid'),
+      backdrop: z.enum(['grid', 'storm', 'kitchen', 'sea', 'orbit', 'tavern']).default('grid'),
     }),
 });
 

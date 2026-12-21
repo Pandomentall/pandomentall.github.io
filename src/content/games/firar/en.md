@@ -3,7 +3,7 @@ title: Firar
 summary: A 2.5D escape game where a family on a speedboat has to survive 100 seconds while the police give chase.
 lang: en
 status: released
-order: 3
+order: 4
 genre: Adventure · survival
 platforms: [Windows]
 jam: Cat Jam (Indiecore)

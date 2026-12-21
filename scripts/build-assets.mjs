@@ -81,6 +81,9 @@ try {
   const crops = [];
   for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
     const view = await browser.newPage({ viewport });
+    // Clips are not part of the check, and a page full of them ties up every connection of this
+    // HTTP/1 server, so the images behind them never load.
+    await view.route('**/*.webm', (r) => r.abort());
     for (const path of pages) {
       await view.goto(base + path, { waitUntil: 'networkidle' });
       const found = await view.evaluate(async () => {

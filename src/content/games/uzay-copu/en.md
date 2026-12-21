@@ -3,7 +3,7 @@ title: Uzay Çöpü
 summary: "My very first game: pilot a ship that cleans up space junk. Made in one week for a game jam, where it placed second."
 lang: en
 status: released
-order: 4
+order: 5
 genre: Simulation
 engine: Unity
 platforms: [Browser]

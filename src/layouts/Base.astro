@@ -19,6 +19,7 @@ import Storm from '../components/backdrops/Storm.astro';
 import Kitchen from '../components/backdrops/Kitchen.astro';
 import NightSea from '../components/backdrops/NightSea.astro';
 import Orbit from '../components/backdrops/Orbit.astro';
+import Tavern from '../components/backdrops/Tavern.astro';
 import Workbench from '../components/backdrops/Workbench.astro';
 import GameGrid from '../components/backdrops/GameGrid.astro';
 import { site } from '../data/site';
@@ -39,7 +40,7 @@ interface Props {
   item?: string;
   zone?: Zone;
   // Game pages may bring their own world; default follows the zone.
-  backdrop?: 'constellation' | 'storm' | 'kitchen' | 'sea' | 'orbit' | 'grid' | 'workbench' | 'none';
+  backdrop?: 'constellation' | 'storm' | 'kitchen' | 'sea' | 'orbit' | 'tavern' | 'grid' | 'workbench' | 'none';
   title: string;
   description: string;
   noindex?: boolean;
@@ -139,6 +140,7 @@ const ogImage = abs(socialImage ?? `/og/cv-${lang}.png`);
     {backdrop === 'kitchen' && <Kitchen />}
     {backdrop === 'sea' && <NightSea />}
     {backdrop === 'orbit' && <Orbit />}
+    {backdrop === 'tavern' && <Tavern />}
     {backdrop === 'grid' && <GameGrid />}
     {backdrop === 'workbench' && <Workbench />}
 

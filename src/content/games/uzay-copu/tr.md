@@ -3,7 +3,7 @@ title: Uzay Çöpü
 summary: "Hayatımda yaptığım ilk oyun: uzay çöplerini temizleyen bir gemiyi yönettiğin, bir haftada yapılmış ve jam'de ikinci olmuş simülasyon."
 lang: tr
 status: released
-order: 4
+order: 5
 genre: Simülasyon
 engine: Unity
 platforms: [Tarayıcı]
