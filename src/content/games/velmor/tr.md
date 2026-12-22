@@ -26,8 +26,8 @@ clips:
   - { src: /games/velmor/yangin.webm, title: "Ejderha şehirleri ateşe veriyor" }
 showcase:
   stamp: Demo yayında
-  clip: /games/velmor/kriz.webm
-  poster: /games/velmor/kriz.webp
+  clip: /games/velmor/inis.webm
+  poster: /games/velmor/inis.webp
   tone: ember
 links:
   play: https://velmor.tuzlimon.workers.dev/

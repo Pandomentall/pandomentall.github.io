@@ -26,8 +26,8 @@ clips:
   - { src: /games/velmor/yangin.webm, title: "The dragon sets cities on fire" }
 showcase:
   stamp: Demo out now
-  clip: /games/velmor/kriz.webm
-  poster: /games/velmor/kriz.webp
+  clip: /games/velmor/inis.webm
+  poster: /games/velmor/inis.webp
   tone: ember
 links:
   play: https://velmor.tuzlimon.workers.dev/
