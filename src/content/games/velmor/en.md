@@ -1,6 +1,6 @@
 ---
 title: Velmor
-summary: Buy cities, collect rent and survive the dragon when it wakes. A board game played with a twenty-sided die, free in your browser, against bots or with friends, up to six players.
+summary: Buy cities, collect rent and survive the dragon when it wakes. Free to play in your browser, against bots or with friends, up to six players.
 lang: en
 status: active
 order: 2

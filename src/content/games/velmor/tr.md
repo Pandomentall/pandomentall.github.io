@@ -1,6 +1,6 @@
 ---
 title: Velmor
-summary: Şehir al, kira topla, uyanan ejderhadan sağ çık. Yirmi yüzlü zarla oynanan bu masa oyununu botlara karşı ya da altı kişiye kadar arkadaşlarınla, tarayıcıda ücretsiz oynuyorsun.
+summary: Şehir al, kira topla, uyanan ejderhadan sağ çık. Botlara karşı ya da altı kişiye kadar arkadaşlarınla, tarayıcıda ücretsiz oynanabilir.
 lang: tr
 status: active
 order: 2
